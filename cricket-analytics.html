@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODI Cricket Analytics — Padma Priya Arul Mozhi Varman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #221d1c;
+    --header-bg: #1c1818;
+    --muted: #6f6360;
+    --rose: #f6e2e0;
+    --maroon: #8c3348;
+    --maroon-dark: #6e2638;
+    --border: #ece0df;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.75;
+  }
+
+  header.topbar {
+    background: var(--header-bg);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .name { font-family: 'Playfair Display', serif; font-size: 17px; letter-spacing: .02em; }
+  .brand .tag { font-size: 10px; letter-spacing: .14em; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-top: 2px; }
+  nav.topnav { display: flex; gap: 26px; flex-wrap: wrap; }
+  nav.topnav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav.topnav a.active, nav.topnav a:hover { color: #fff; border-bottom: 1px solid var(--maroon); padding-bottom: 2px; }
+  nav.topnav details.nav-dropdown { position: relative; }
+  nav.topnav details.nav-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  nav.topnav details.nav-dropdown summary::-webkit-details-marker { display: none; }
+  nav.topnav details.nav-dropdown summary::after { content: ' \25be'; font-size: 10px; }
+  nav.topnav details.nav-dropdown[open] summary::after { content: ' \25b4'; }
+  nav.topnav details.nav-dropdown summary:hover,
+  nav.topnav details.nav-dropdown.active summary { color: #fff; border-bottom: 1px solid var(--maroon); padding-bottom: 2px; }
+  .dropdown-panel {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    background: var(--header-bg);
+    border: 1px solid rgba(255,255,255,0.15);
+    min-width: 230px;
+    padding: 6px 0;
+    z-index: 50;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .dropdown-panel a {
+    display: block;
+    padding: 10px 18px;
+    color: rgba(255,255,255,0.8);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .dropdown-panel a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .dropdown-panel a.current { color: #fff; font-weight: 600; }
+
+  .hero { background: var(--rose); padding: 64px 32px 56px; text-align: center; }
+  .hero-inner { max-width: 700px; margin: 0 auto; }
+  .eyebrow { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon-dark); margin-bottom: 18px; }
+  h1.display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4.6vw, 42px);
+    margin: 0 0 18px;
+    line-height: 1.2;
+  }
+  .byline { font-size: 14px; color: var(--muted); margin: 0 0 26px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; }
+  nav.toc a {
+    font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    color: var(--maroon-dark); text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  nav.toc a:hover { border-bottom-color: var(--maroon); }
+
+  main { max-width: 700px; margin: 0 auto; padding: 56px 32px 20px; }
+
+  article { margin-bottom: 50px; }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0 0 14px;
+  }
+  .underline { width: 28px; height: 2px; background: var(--maroon); margin: 0 0 16px; }
+  p { margin: 0 0 15px; color: #3a3130; font-size: 16px; }
+
+  .stage-list, .tool-list, .ref-list { margin: 0 0 4px; padding-left: 20px; }
+  .stage-list li, .tool-list li, .ref-list li { margin-bottom: 9px; font-size: 15px; color: #3a3130; }
+  .stage-list b { color: var(--maroon-dark); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 4px 0 28px; }
+  @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; } }
+  .stat-tile { border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px; text-align: center; }
+  .stat-tile .num { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; color: var(--maroon-dark); }
+  .stat-tile .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  figure { margin: 4px 0 30px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+  figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  blockquote {
+    border-left: 3px solid var(--maroon);
+    background: var(--rose);
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: #4a403e;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+
+  .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 4px 0 24px; }
+  @media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; } }
+  .skill-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .icon-badge {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--maroon); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; margin: 0 auto 16px;
+  }
+  .skill-card h3 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 16px; margin: 0 0 8px; }
+  .skill-card .mini-underline { width: 24px; height: 2px; background: var(--maroon); margin: 0 auto 12px; }
+  .skill-card p { font-size: 14px; color: var(--muted); margin: 0; }
+
+  .download-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 8px 0 50px;
+  }
+  .download-box .file-info { display: flex; align-items: center; gap: 14px; }
+  .download-box .file-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--maroon); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+  }
+  .download-box .file-name { font-weight: 600; font-size: 15px; }
+  .download-box .file-meta { font-size: 13px; color: var(--muted); }
+
+  .btn { display: inline-block; padding: 12px 24px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap; }
+  .btn.solid { background: var(--maroon); color: #fff; }
+  .btn.solid:hover { background: var(--maroon-dark); }
+
+  footer { background: var(--header-bg); color: rgba(255,255,255,0.65); text-align: center; padding: 24px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <div class="name">Padma Priya</div>
+      <div class="tag">AI / ML Portfolio</div>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <details class="nav-dropdown active">
+      <summary>Artifacts</summary>
+      <div class="dropdown-panel">
+        <a href="ml-vs-dl.html">Artifact 1 — ML vs. DL</a>
+        <a href="evolution-of-ai.html">Artifact 2 — Evolution of AI</a>
+        <a href="professor-predict.html">Artifact 3 — Professor Predict</a>
+        <a href="chatbot.html">Artifact 4 — Chatbot</a>
+        <a href="cricket-analytics.html" class="current">Artifact 5 — Cricket Analytics</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Portfolio Artifact 5 &middot; Data Analytics Exercise</div>
+    <h1 class="display">ODI Cricket Analytics: What Separates Winning Teams</h1>
+    <p class="byline">A spreadsheet analysis of 2,379 One Day International cricket matches (2002&ndash;2023), using pivot tables and core spreadsheet functions to find out what actually drives wins.</p>
+    <nav class="toc">
+      <a href="#introduction">Introduction</a>
+      <a href="#description">Description</a>
+      <a href="#objective">Objective</a>
+      <a href="#process">Process</a>
+      <a href="#tools">Tools</a>
+      <a href="#value">Value Proposition</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+
+  <article id="introduction">
+    <h2>Introduction</h2>
+    <div class="underline"></div>
+    <p>For this artifact, I worked with a public Kaggle dataset covering more than two decades of One Day International (ODI) cricket, 2,379 matches played between 2002 and 2023, and turned it into a structured spreadsheet analysis. The goal was simple to state and harder to answer: what actually separates a team that wins consistently from one that doesn't?</p>
+  </article>
+
+  <article id="description">
+    <h2>Description</h2>
+    <div class="underline"></div>
+    <p>The finished workbook is built around eight linked sheets: the raw match and player data, dedicated batting, bowling, and team statistics tables, a pivot table, and a summary sheet with charts and written recommendations. Rather than looking at any single stat in isolation, I compared team-level outcomes (wins, losses, win percentage) against batting order structure and bowling economy to see which patterns actually tracked with winning.</p>
+    <div class="stat-row">
+      <div class="stat-tile"><div class="num">2,379</div><div class="lbl">ODI matches analyzed</div></div>
+      <div class="stat-tile"><div class="num">24</div><div class="lbl">teams with 10+ matches</div></div>
+      <div class="stat-tile"><div class="num">6</div><div class="lbl">charts built from the data</div></div>
+    </div>
+    <figure>
+      <img src="cricket-charts.png" alt="Bar chart of ODI match wins by team from 2002 to 2023, and line chart of average runs per innings by year">
+      <figcaption>Two of the six charts from the workbook: total wins by team, and the yearly trend in average runs per innings.</figcaption>
+    </figure>
+  </article>
+
+  <article id="objective">
+    <h2>Objective</h2>
+    <div class="underline"></div>
+    <p>The objective was to practice core spreadsheet analytics, aggregate functions, filtering, and pivot tables, on a real, messy dataset, and to use those tools to move from raw numbers to an actual, defensible recommendation rather than stopping at a pile of statistics.</p>
+  </article>
+
+  <article id="process">
+    <h2>Process</h2>
+    <div class="underline"></div>
+    <p>I started from the raw ball-by-ball Kaggle dataset and cleaned and aggregated it into usable tables: career batting and bowling stats per player, and win/loss records per team. From there, I used <b>SUM</b> to total runs and wickets across the dataset, <b>AVERAGE</b> to calculate strike rates, batting averages, bowling economy, and innings totals, and <b>FILTER</b> to isolate specific player profiles, for example, bowlers with a sub-4.5 economy rate and 100+ career wickets. A pivot table broke down average batting strike rate by team and by batting role (opener, top order, middle order, lower order), which is what actually surfaced the pattern the summary is built around.</p>
+    <blockquote>
+      "Winning teams draw 67.6% of their runs from the top four batting positions, versus just 51.3% for losing teams, a reliable top order drives victories more than batting depth alone."
+    </blockquote>
+    <p>That single pivot-table comparison reframed the whole analysis: it wasn't about which team had the most individually talented players, it was about where in the batting order the runs were actually coming from.</p>
+  </article>
+
+  <article id="tools">
+    <h2>Tools and Technologies Used</h2>
+    <div class="underline"></div>
+    <ul class="tool-list">
+      <li>Microsoft Excel &mdash; SUM, AVERAGE, FILTER, SORT, and INDEX/MATCH formulas across linked sheets</li>
+      <li>Excel Pivot Tables &mdash; average strike rate broken down by team and batting role</li>
+      <li>Excel native charts &mdash; two bar charts, two pie charts, and two line charts built from the aggregated tables</li>
+      <li>Python, assisted by Claude &mdash; used to clean and restructure the raw ball-by-ball Kaggle dataset before it was loaded into the workbook</li>
+    </ul>
+  </article>
+
+  <article id="value">
+    <h2>Value Proposition</h2>
+    <div class="underline"></div>
+    <div class="value-grid">
+      <div class="skill-card">
+        <div class="icon-badge">📊</div>
+        <h3>Unique Value</h3>
+        <div class="mini-underline"></div>
+        <p>I can take a large, unstructured dataset and turn it into a specific, data-backed recommendation, not just a dashboard of numbers, through pivot tables and targeted formulas.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon-badge">🎯</div>
+        <h3>Relevance</h3>
+        <div class="mini-underline"></div>
+        <p>This is the same analytical process I used in banking to turn transaction data into risk and performance decisions, applied here to a completely different domain to prove it transfers.</p>
+      </div>
+    </div>
+  </article>
+
+  <article id="references">
+    <h2>References</h2>
+    <div class="underline"></div>
+    <ul class="ref-list">
+      <li>Kaggle. (n.d.). <i>ODI Men's Cricket Match Data, 2002&ndash;2023</i> [Data set]. https://www.kaggle.com/datasets</li>
+    </ul>
+  </article>
+
+  <div class="download-box">
+    <div class="file-info">
+      <div class="file-icon">📈</div>
+      <div>
+        <div class="file-name">ODI Cricket Analytics Workbook</div>
+        <div class="file-meta">Excel workbook (.xlsx)</div>
+      </div>
+    </div>
+    <a class="btn solid" href="Cricket_ODI_Analysis.xlsx">Download</a>
+  </div>
+
+</main>
+
+<footer>Portfolio artifact for DTAN-500: Foundations of Data Analytics</footer>
+
+<script>
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('nav.topnav details.nav-dropdown[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+</script>
+</body>
+</html>

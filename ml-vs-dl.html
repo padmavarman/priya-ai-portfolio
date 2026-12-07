@@ -51,6 +51,40 @@
   nav.topnav { display: flex; gap: 30px; flex-wrap: wrap; }
   nav.topnav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; font-weight: 500; }
   nav.topnav a.active, nav.topnav a:hover { color: #fff; border-bottom: 1px solid var(--maroon); padding-bottom: 2px; }
+  nav.topnav details.nav-dropdown { position: relative; }
+  nav.topnav details.nav-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  nav.topnav details.nav-dropdown summary::-webkit-details-marker { display: none; }
+  nav.topnav details.nav-dropdown summary::after { content: ' ▾'; font-size: 10px; }
+  nav.topnav details.nav-dropdown[open] summary::after { content: ' ▴'; }
+  nav.topnav details.nav-dropdown summary:hover,
+  nav.topnav details.nav-dropdown.active summary { color: #fff; border-bottom: 1px solid var(--maroon); padding-bottom: 2px; }
+  .dropdown-panel {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    background: var(--header-bg);
+    border: 1px solid rgba(255,255,255,0.15);
+    min-width: 230px;
+    padding: 6px 0;
+    z-index: 50;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .dropdown-panel a {
+    display: block;
+    padding: 10px 18px;
+    color: rgba(255,255,255,0.8);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .dropdown-panel a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .dropdown-panel a.current { color: #fff; font-weight: 600; }
+
 
   .hero { background: var(--rose); padding: 64px 32px 56px; text-align: center; }
   .hero-inner { max-width: 700px; margin: 0 auto; }
@@ -127,10 +161,16 @@
   </div>
   <nav class="topnav">
     <a href="index.html">Home</a>
-    <a href="evolution-of-ai.html">Evolution of AI</a>
-    <a href="chatbot.html">Chatbot</a>
-    <a href="professor-predict.html">Professor Predict</a>
-    <a href="ml-vs-dl.html" class="active">ML vs. DL</a>
+    <details class="nav-dropdown active">
+      <summary>Artifacts</summary>
+      <div class="dropdown-panel">
+        <a href="ml-vs-dl.html" class="current">Artifact 1 — ML vs. DL</a>
+        <a href="evolution-of-ai.html">Artifact 2 — Evolution of AI</a>
+        <a href="professor-predict.html">Artifact 3 — Professor Predict</a>
+        <a href="chatbot.html">Artifact 4 — Chatbot</a>
+        <a href="cricket-analytics.html">Artifact 5 — Cricket Analytics</a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -221,5 +261,13 @@
 
 <footer>Portfolio artifact for DTAN-500: Foundations of Data Analytics</footer>
 
+
+<script>
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('nav.topnav details.nav-dropdown[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+</script>
 </body>
 </html>
